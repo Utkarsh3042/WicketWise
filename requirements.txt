@@ -1,0 +1,8 @@
+Flask
+pymongo
+flask-cors
+python-dotenv
+pandas
+numpy
+dnspython
+flask-restful

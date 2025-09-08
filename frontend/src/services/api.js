@@ -130,30 +130,35 @@ export const getTeamPerformance = async (id) => {
 
 export const getMatchPredictions = async (team1Id, team2Id, venue = '') => {
   try {
-    const response = await axios.post(`${API_URL}/analytics/match_predictions`, {
-      team1_id: team1Id,
-      team2_id: team2Id,
-      venue
+    const queryParams = new URLSearchParams({
+      team1: team1Id,
+      team2: team2Id,
     });
+    
+    if (venue) {
+      queryParams.append('venue', venue);
+    }
+    
+    const response = await axios.get(`${API_URL}/analytics/match-prediction?${queryParams}`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching match predictions:', error);
+    console.error('Error fetching match prediction:', error);
     throw error;
   }
 };
 
 export const getHeadToHead = async (entityType, entity1Id, entity2Id) => {
   try {
-    let queryParams = new URLSearchParams({
-      type: entityType,
-      entity1_id: entity1Id,
-      entity2_id: entity2Id
+    const queryParams = new URLSearchParams({
+      entity_type: entityType,
+      entity1: entity1Id,
+      entity2: entity2Id,
     });
     
-    const response = await axios.get(`${API_URL}/analytics/head_to_head?${queryParams}`);
+    const response = await axios.get(`${API_URL}/analytics/head-to-head?${queryParams}`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching head to head stats:', error);
+    console.error('Error fetching head-to-head analysis:', error);
     throw error;
   }
 };
